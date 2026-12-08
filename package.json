@@ -1,0 +1,39 @@
+{
+  "name": "llama-server-node",
+  "version": "0.1.0",
+  "description": "Start, stream from and stop llama.cpp's llama-server from Node.js.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "llama.cpp",
+    "llama-server",
+    "gguf",
+    "local-ai",
+    "llm",
+    "openai",
+    "server-sent-events"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kettle-AI/llama-server-node.git"
+  },
+  "homepage": "https://github.com/Kettle-AI/llama-server-node#readme",
+  "license": "MIT"
+}
