@@ -217,20 +217,6 @@ sequenceDiagram
 4. **Replies.** `stream()` posts to `/v1/chat/completions` with `stream: true` and reads the server-sent events as they come (`src/sse.js`). The parser copes with text cut anywhere, even between the `\r` and `\n` of a line ending or in the middle of a character. Answer text is yielded, reasoning goes to `onReasoning`, and the timings in the last event go to `onDone`.
 5. **Stop.** `stop()` asks llama-server to quit, and kills it if it's still there after 5 seconds. An exit hook does the same if your process ends without calling `stop()`.
 
-## What's in the repo
-
-| File | What it does |
-| --- | --- |
-| `src/server.js` | The `LlamaServer` class: starting, progress, health checks, errors, replies and stopping |
-| `src/sse.js` | `SseParser` and `readEvents()`: server-sent events from text cut anywhere |
-| `src/port.js` | `freePort()` |
-| `src/index.js` | What the package exports |
-| `index.d.ts` | TypeScript types, events included |
-| `examples/chat.js` | Loads a model, streams one answer with its speed, and shuts down |
-| `tests/fake-llama-server.js` | A stand-in for llama-server that speaks its API, so the tests need no model |
-| `tests/server.test.js` | Starting, progress, streaming, cancelling, the key, time limits and load errors |
-| `tests/sse.test.js` | The parser, fed the same stream cut every 1 to 13 characters |
-
 ## Development
 
 ```sh
@@ -244,10 +230,6 @@ To try a real model:
 ```sh
 node examples/chat.js "C:\llama.cpp\llama-server.exe" "C:\models\gemma-4-12b-it-Q6_K.gguf" "What is a GGUF file?"
 ```
-
-## Related
-
-[gguf-peek](https://github.com/Kettle-AI/gguf-peek) reads a model's header without loading it: its context length, layers and quantization, which help pick `contextSize` and `gpuLayers` before you start it.
 
 ## Licence
 
